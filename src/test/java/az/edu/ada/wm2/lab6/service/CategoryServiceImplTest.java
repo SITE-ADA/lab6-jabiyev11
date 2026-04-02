@@ -1,4 +1,4 @@
-package az.edu.ada.wm2.service;
+package az.edu.ada.wm2.lab6.service;
 
 import az.edu.ada.wm2.lab6.model.entity.Category;
 import az.edu.ada.wm2.lab6.model.entity.Product;
@@ -80,6 +80,8 @@ class CategoryServiceImplTest {
 
         when(categoryRepository.findById(categoryId)).thenReturn(Optional.of(category));
         when(productRepository.findById(productId)).thenReturn(Optional.of(product));
+
+        when(categoryRepository.save(category)).thenReturn(category);
 
         categoryService.addProduct(categoryId, productId);
 
