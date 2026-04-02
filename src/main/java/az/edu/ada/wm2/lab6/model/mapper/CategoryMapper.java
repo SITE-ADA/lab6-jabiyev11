@@ -3,7 +3,9 @@ package az.edu.ada.wm2.lab6.model.mapper;
 import az.edu.ada.wm2.lab6.model.dto.CategoryRequestDto;
 import az.edu.ada.wm2.lab6.model.dto.CategoryResponseDto;
 import az.edu.ada.wm2.lab6.model.entity.Category;
+import org.springframework.stereotype.Component;
 
+@Component
 public class CategoryMapper {
 
     public static Category toEntity(CategoryRequestDto dto) {

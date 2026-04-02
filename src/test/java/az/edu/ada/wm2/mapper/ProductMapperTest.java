@@ -4,6 +4,7 @@ import az.edu.ada.wm2.lab6.model.entity.Category;
 import az.edu.ada.wm2.lab6.model.entity.Product;
 import az.edu.ada.wm2.lab6.model.dto.ProductResponseDto;
 import az.edu.ada.wm2.lab6.model.mapper.ProductMapper;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -24,7 +25,7 @@ class ProductMapperTest {
         category.setName("Food");
 
         Product product = Product.builder()
-                .categories(List.of(category))
+                .categories(Set.of(category))
                 .build();
 
         ProductResponseDto dto = productMapper.toResponseDto(product);
