@@ -4,6 +4,7 @@ import az.edu.ada.wm2.lab6.model.dto.ProductRequestDto;
 import az.edu.ada.wm2.lab6.model.dto.ProductResponseDto;
 import az.edu.ada.wm2.lab6.model.entity.Category;
 import az.edu.ada.wm2.lab6.model.entity.Product;
+import java.util.Set;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -19,9 +20,10 @@ public interface ProductMapper {
     @Mapping(target = "categories", ignore = true)
     Product toEntity(ProductRequestDto dto);
 
-    default List<String> mapCategoriesToNames(List<Category> categories) {
+    default List<String> mapCategoriesToNames(Set<Category> categories) {
+        if (categories == null) return List.of();
         return categories.stream()
-                .map(Category::getName)
-                .toList();
+            .map(Category::getName)
+            .toList();
     }
 }
