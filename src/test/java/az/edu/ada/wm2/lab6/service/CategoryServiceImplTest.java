@@ -1,7 +1,7 @@
-package az.edu.ada.wm2.service;
+package az.edu.ada.wm2.lab6.service;
 
-import az.edu.ada.wm2.lab6.model.Category;
-import az.edu.ada.wm2.lab6.model.Product;
+import az.edu.ada.wm2.lab6.model.entity.Category;
+import az.edu.ada.wm2.lab6.model.entity.Product;
 import az.edu.ada.wm2.lab6.model.dto.CategoryRequestDto;
 import az.edu.ada.wm2.lab6.model.dto.CategoryResponseDto;
 import az.edu.ada.wm2.lab6.model.dto.ProductResponseDto;
@@ -9,6 +9,8 @@ import az.edu.ada.wm2.lab6.model.mapper.ProductMapper;
 import az.edu.ada.wm2.lab6.repository.CategoryRepository;
 import az.edu.ada.wm2.lab6.repository.ProductRepository;
 
+import az.edu.ada.wm2.lab6.service.CategoryServiceImpl;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -79,6 +81,8 @@ class CategoryServiceImplTest {
         when(categoryRepository.findById(categoryId)).thenReturn(Optional.of(category));
         when(productRepository.findById(productId)).thenReturn(Optional.of(product));
 
+        when(categoryRepository.save(category)).thenReturn(category);
+
         categoryService.addProduct(categoryId, productId);
 
         assertTrue(product.getCategories().contains(category));
@@ -92,7 +96,7 @@ class CategoryServiceImplTest {
         Category category = new Category();
 
         Product product = new Product();
-        category.setProducts(List.of(product));
+        category.setProducts(Set.of(product));
 
         when(categoryRepository.findById(categoryId)).thenReturn(Optional.of(category));
         when(productMapper.toResponseDto(product)).thenReturn(new ProductResponseDto());
