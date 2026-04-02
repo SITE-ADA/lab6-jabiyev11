@@ -1,6 +1,6 @@
 package az.edu.ada.wm2.lab6.service;
 
-import az.edu.ada.wm2.lab6.model.Product;
+import az.edu.ada.wm2.lab6.model.entity.Product;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;

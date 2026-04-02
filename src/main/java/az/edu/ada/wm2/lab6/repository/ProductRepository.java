@@ -1,6 +1,6 @@
 package az.edu.ada.wm2.lab6.repository;
 
-import az.edu.ada.wm2.lab6.model.Product;
+import az.edu.ada.wm2.lab6.model.entity.Product;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;

@@ -1,6 +1,6 @@
 package az.edu.ada.wm2.lab6.service;
 
-import az.edu.ada.wm2.lab6.model.Product;
+import az.edu.ada.wm2.lab6.model.entity.Product;
 import az.edu.ada.wm2.lab6.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
